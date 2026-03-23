@@ -1,0 +1,36 @@
+services:
+  mongodb:
+    image: mongo:7
+    container_name: festivos_mongodb
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: festivos_db
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password123
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - microservicios_net
+
+  postgres:
+    image: postgres:16
+    container_name: calendario_postgres
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_DB: calendario_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - microservicios_net
+
+volumes:
+  mongodb_data:
+  postgres_data:
+
+networks:
+  microservicios_net:
+    driver: bridge
